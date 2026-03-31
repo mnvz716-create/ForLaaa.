@@ -1,0 +1,211 @@
+html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+    position: relative;
+}
+
+body {
+    padding: 15px;
+    background-color: pink;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    max-width: 100vw;
+    overflow-x: hidden;
+    font-family: 'Poppins', sans-serif;
+    font-family: 'Poppins', sans-serif;
+    color: #1a1a1a;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    position: relative;
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    margin-top: 20px;
+    display: grid;
+    place-items: center;
+    color: red;
+    font-family: 'Times New Roman', Times, serif;
+    color: white; 
+    font-size: 1.4rem;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 15px 30px;
+    border-radius: 50px;
+    display: inline-block;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    margin-top: 20px;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.box {
+    background-color: white;
+    padding: 20px;
+    border-radius: 25px;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08), 0 10px 15px rgba(0, 0, 0, 0.05);
+    line-height: 1.6;
+    width: 100%;
+    max-width: 100%;
+    word-wrap: break-word;
+    margin-bottom: 30px;
+    font-family: 'Pacifico', cursive;
+    font-size: 18px;
+    font-style: normal;
+}
+
+.box::after {
+    content: "|";
+    animation: blink 0.7s infinite;
+    color: lightcoral;
+    font-weight: bold;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1;}
+    50% {opacity: 0;}
+}
+
+.photo-kontent {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px; 
+    width: 100%;
+    max-width: 300px;
+    margin: 20px auto;
+}
+
+.photo {
+    width: 100%; 
+    height: 120px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 3px solid white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.photo:active {
+    transform: scale(0.95);
+    transition: 0.2s;
+}
+
+.tombol {
+    display: block;
+    margin: 30px auto;
+    padding: 15px 40px;
+    font-size: 18px;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(45deg, #ff9a9e 0%, #fecfef 100%);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(255, 154, 158, 0.4);
+    transition: all 0.3s ease;
+    animation: denyutLembut 2s infinite;
+}
+
+.tombol:hover {
+    background: rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    letter-spacing: 4px;
+    transform: scale(1.05);
+    background: linear-gradient(45deg, #fecfef 0%, #ff9a9e 100%);
+}
+    @keyframes denyutLembut {
+    0% {
+        transform: scale(1);
+        box-shadow: 0 4px 15px rgba(255, 154, 158, 0.4);
+    }
+    50% {
+        transform: scale(1.05);
+        box-shadow: 0 8px 25px rgba(255, 154, 158, 0.7);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: 0 4px 15px rgba(255, 154, 158, 0.4);
+    }
+}
+
+.falling-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.benda {
+    position: absolute;
+    bottom: -50px;
+    font-size: 30px;
+    user-select: none;
+    opacity: 0;
+    animation-name: terbangKeAtas, goyangHorizontal;
+    animation-iteration-count: infinite;
+    animation-timing-function: linear, ease-in-out;
+}
+
+/* Kado 1 */
+.falling-container .benda:nth-child(1) { left: 5%; animation-duration: 6s, 3s; animation-delay: 1s; }
+/* Balon 1 */
+.falling-container .benda:nth-child(2) { left: 15%; animation-duration: 9s, 4s; animation-delay: 0s; font-size: 40px; }
+/* Konfeti 1 */
+.falling-container .benda:nth-child(3) { left: 25%; animation-duration: 5s, 2.5s; animation-delay: 2s; color: gold; }
+/* Topi */
+.falling-container .benda:nth-child(4) { left: 35%; animation-duration: 8s, 3.5s; animation-delay: 1.5s; }
+/* Kado 2 */
+.falling-container .benda:nth-child(5) { left: 50%; animation-duration: 7s, 3s; animation-delay: 3s; }
+/* Balon 2 */
+.falling-container .benda:nth-child(6) { left: 65%; animation-duration: 10s, 4s; animation-delay: 0.5s; font-size: 35px;}
+/* Konfeti 2 */
+.falling-container .benda:nth-child(7) { left: 75%; animation-duration: 6s, 2s; animation-delay: 2.5s; color: pink; }
+/* Kue */
+.falling-container .benda:nth-child(8) { left: 85%; animation-duration: 8s, 3.5s; animation-delay: 1s; }
+/* Balon 3 */
+.falling-container .benda:nth-child(9) { left: 92%; animation-duration: 9s, 4s; animation-delay: 2s; }
+/* Kado 3 */
+.falling-container .benda:nth-child(10) { left: 10%; animation-duration: 11s, 3s; animation-delay: 4s; }
+
+
+@keyframes terbangKeAtas {
+    0% {
+        bottom: -50px;
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        bottom: 110vh;
+        opacity: 0;
+    }
+}
+
+@keyframes goyangHorizontal {
+    0%, 100% {
+        transform: translateX(0) rotate(0deg);
+    }
+    50% {
+        transform: translateX(30px) rotate(20deg);
+    }
+}
